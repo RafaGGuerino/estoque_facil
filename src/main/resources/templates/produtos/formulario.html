@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${titulo + ' | Estoque Fácil'}"></title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="topbar"><div class="container"><a class="brand" th:href="@{/produtos}"><span class="brand-icon" aria-hidden="true">EF</span> Estoque Fácil</a><span class="header-note">Gestão de produtos</span></div></header>
+<main class="container narrow">
+    <a class="back-link" th:href="@{/produtos}">← Voltar para produtos</a>
+    <div class="page-heading"><div><p class="eyebrow">CATÁLOGO DE PRODUTOS</p><h1 th:text="${titulo}"></h1><p class="muted">Preencha os dados abaixo. Todos os campos são obrigatórios.</p></div></div>
+    <form class="card product-form" method="post" th:action="@{${acao}}" th:object="${produto}">
+        <div class="alert error" role="alert" th:if="${#fields.hasErrors('*')}">Revise os campos destacados antes de salvar.</div>
+        <div class="field"><label for="nome">Nome do produto</label><input id="nome" type="text" th:field="*{nome}" required maxlength="100" placeholder="Ex.: Caderno universitário" th:classappend="${#fields.hasErrors('nome')} ? 'invalid'" aria-describedby="nome-erro"><p id="nome-erro" class="field-error" th:errors="*{nome}"></p></div>
+        <div class="field"><label for="categoria">Categoria</label><input id="categoria" type="text" th:field="*{categoria}" required maxlength="60" placeholder="Ex.: Papelaria" th:classappend="${#fields.hasErrors('categoria')} ? 'invalid'" aria-describedby="categoria-erro"><p id="categoria-erro" class="field-error" th:errors="*{categoria}"></p></div>
+        <div class="form-grid">
+            <div class="field"><label for="preco">Preço (R$)</label><input id="preco" type="number" th:field="*{preco}" required min="0.01" max="99999999.99" step="0.01" placeholder="24,90" th:classappend="${#fields.hasErrors('preco')} ? 'invalid'" aria-describedby="preco-erro"><p id="preco-erro" class="field-error" th:errors="*{preco}"></p></div>
+            <div class="field"><label for="quantidade">Quantidade em estoque</label><input id="quantidade" type="number" th:field="*{quantidade}" required min="0" max="999999" step="1" placeholder="30" th:classappend="${#fields.hasErrors('quantidade')} ? 'invalid'" aria-describedby="quantidade-erro"><p id="quantidade-erro" class="field-error" th:errors="*{quantidade}"></p></div>
+        </div>
+        <div class="form-actions"><a class="button secondary" th:href="@{/produtos}">Cancelar</a><button class="button primary" type="submit">Salvar produto</button></div>
+    </form>
+</main>
+<footer class="container">Estoque Fácil <span>Projeto acadêmico · Web II</span></footer>
+</body>
+</html>
