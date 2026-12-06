@@ -22,6 +22,8 @@ services:
       - "5432:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
+      # Cria as tabelas na primeira vez que o banco sobe.
+      - ./docs/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U estoque -d estoque_facil"]
       interval: 3s
