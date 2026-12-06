@@ -23,7 +23,8 @@ final class Request
             return 'GET';
         }
 
-        if ($metodo === 'POST' && isset($_POST['_method']) && is_string($_POST['_method'])) {
+        // Só vale para as telas: a API recebe PUT e DELETE de verdade.
+        if ($metodo === 'POST' && !$this->ehApi() && isset($_POST['_method']) && is_string($_POST['_method'])) {
             $simulado = strtoupper($_POST['_method']);
             if (in_array($simulado, ['PUT', 'PATCH', 'DELETE'], true)) {
                 return $simulado;
