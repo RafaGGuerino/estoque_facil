@@ -14,6 +14,7 @@
         <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">EF</span> <?= e(nome_app()) ?></a>
         <nav class="menu" aria-label="Menu principal">
             <a href="/"<?= menu_ativo('/') ?>>Início</a>
+            <a href="/categorias"<?= menu_ativo('/categorias') ?>>Categorias</a>
         </nav>
         <div class="user-area">
             <span class="header-note">Olá, <?= e(AuthService::usuarioNome()) ?></span>

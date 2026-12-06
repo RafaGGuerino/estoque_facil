@@ -8,6 +8,7 @@ declare(strict_types=1);
  */
 
 use App\Controllers\AuthController;
+use App\Controllers\CategoriaController;
 use App\Controllers\PainelController;
 use App\Controllers\SistemaController;
 use App\Middlewares\Autenticado;
@@ -32,3 +33,11 @@ $router->post('/logout', [AuthController::class, 'logout'], $logadoFormulario);
 
 // Área logada
 $router->get('/', [PainelController::class, 'index'], $logado);
+
+// CRUD de categorias (PUT e DELETE chegam via campo _method do formulário)
+$router->get('/categorias', [CategoriaController::class, 'index'], $logado);
+$router->get('/categorias/novo', [CategoriaController::class, 'novo'], $logado);
+$router->post('/categorias', [CategoriaController::class, 'salvar'], $logadoFormulario);
+$router->get('/categorias/{id}/editar', [CategoriaController::class, 'editar'], $logado);
+$router->put('/categorias/{id}', [CategoriaController::class, 'atualizar'], $logadoFormulario);
+$router->delete('/categorias/{id}', [CategoriaController::class, 'excluir'], $logadoFormulario);
