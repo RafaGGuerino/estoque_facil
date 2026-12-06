@@ -1,9 +1,14 @@
-/target/
-/dados/
+# IDEs
 /.idea/
-*.iml
-*.log
 /.vscode/
+*.iml
+
+# Logs
+*.log
 
 # Variáveis de ambiente com credenciais reais
 .env
+
+# Artefatos locais da versão Java antiga
+/target/
+/dados/
