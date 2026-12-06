@@ -1,0 +1,20 @@
+# Blueprint do Render: cria o serviço web a partir do Dockerfile.
+# Painel do Render > New > Blueprint > selecione este repositório.
+services:
+  - type: web
+    name: estoque-facil
+    runtime: docker
+    plan: free
+    region: virginia            # mesma região do banco no Supabase (East US)
+    branch: main
+    healthCheckPath: /health    # o Render só libera o deploy se o banco responder
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      # Connection string do Supabase (Session pooler). Informada no painel,
+      # nunca no repositório.
+      - key: DATABASE_URL
+        sync: false
