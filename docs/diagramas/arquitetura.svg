@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Segoe UI, Arial, sans-serif">
+  <title>Arquitetura — Estoque Fácil</title>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#20352e"/>
+    </marker>
+  </defs>
+  <style>
+    .zona{fill:#f4f7f5;stroke:#c9d7cf;stroke-width:1.5}
+    .camada{fill:#ffffff;stroke:#176447;stroke-width:1.4}
+    .externo{fill:#ffffff;stroke:#20352e;stroke-width:1.4}
+    .titulo{font-size:15px;font-weight:700;fill:#20352e}
+    .zona-titulo{font-size:13px;font-weight:700;fill:#176447;letter-spacing:.4px}
+    .texto{font-size:12.5px;fill:#486353}
+    .nome{font-size:13.5px;font-weight:650;fill:#20352e}
+    .linha{fill:none;stroke:#20352e;stroke-width:1.4}
+    .rotulo{font-size:12px;fill:#20352e}
+  </style>
+
+  <!-- Cliente -->
+  <rect class="externo" x="20" y="40" width="170" height="170" rx="10"/>
+  <text class="titulo" x="105" y="68" text-anchor="middle">Cliente</text>
+  <text class="texto" x="105" y="94" text-anchor="middle">Navegador ou</text>
+  <text class="texto" x="105" y="112" text-anchor="middle">cliente HTTP (API)</text>
+  <text class="texto" x="105" y="138" text-anchor="middle">HTML + CSS + JS</text>
+  <text class="texto" x="105" y="160" text-anchor="middle">Validação HTML5/JS</text>
+  <text class="texto" x="105" y="182" text-anchor="middle">Cookie de sessão</text>
+
+  <!-- Cliente <-> Front controller -->
+  <line class="linha" x1="190" y1="80" x2="318" y2="80" marker-end="url(#seta)"/>
+  <text class="rotulo" x="245" y="70" text-anchor="middle">requisição HTTPS</text>
+  <line class="linha" x1="320" y1="104" x2="192" y2="104" marker-end="url(#seta)" stroke-dasharray="5 4"/>
+  <text class="rotulo" x="245" y="122" text-anchor="middle">HTML ou JSON</text>
+
+  <!-- Render -->
+  <rect class="zona" x="300" y="20" width="440" height="480" rx="12"/>
+  <text class="zona-titulo" x="320" y="46">RENDER · CONTAINER DOCKER (APACHE + PHP 8.3)</text>
+
+  <rect class="camada" x="320" y="62" width="400" height="56" rx="8"/>
+  <text class="nome" x="520" y="85" text-anchor="middle">public/index.php — Front Controller</text>
+  <text class="texto" x="520" y="105" text-anchor="middle">cabeçalhos de segurança, sessão e tratamento de erros</text>
+
+  <rect class="camada" x="320" y="138" width="400" height="56" rx="8"/>
+  <text class="nome" x="520" y="161" text-anchor="middle">Router + Middlewares (config/routes.php)</text>
+  <text class="texto" x="520" y="181" text-anchor="middle">Autenticado · Visitante · VerificarCsrf · ExigirJson</text>
+
+  <rect class="camada" x="320" y="214" width="250" height="64" rx="8"/>
+  <text class="nome" x="445" y="238" text-anchor="middle">Controllers (C)</text>
+  <text class="texto" x="445" y="257" text-anchor="middle">telas: Auth, Categoria, Produto</text>
+  <text class="texto" x="445" y="272" text-anchor="middle">API: Api\*ApiController</text>
+
+  <rect class="camada" x="585" y="214" width="135" height="64" rx="8"/>
+  <text class="nome" x="652" y="238" text-anchor="middle">Views (V)</text>
+  <text class="texto" x="652" y="257" text-anchor="middle">templates PHP</text>
+  <text class="texto" x="652" y="272" text-anchor="middle">saída com e()</text>
+
+  <rect class="camada" x="320" y="298" width="400" height="56" rx="8"/>
+  <text class="nome" x="520" y="321" text-anchor="middle">Services + Validations — regras de negócio</text>
+  <text class="texto" x="520" y="341" text-anchor="middle">AuthService (bcrypt) · CategoriaService · ProdutoService</text>
+
+  <rect class="camada" x="320" y="374" width="400" height="56" rx="8"/>
+  <text class="nome" x="520" y="397" text-anchor="middle">Models (M) — acesso a dados</text>
+  <text class="texto" x="520" y="417" text-anchor="middle">Usuario · Categoria · Produto · PDO + prepared statements</text>
+
+  <rect class="camada" x="320" y="450" width="400" height="36" rx="8"/>
+  <text class="nome" x="520" y="473" text-anchor="middle">Core\Database — conexão via DATABASE_URL</text>
+
+  <!-- setas internas -->
+  <line class="linha" x1="520" y1="118" x2="520" y2="136" marker-end="url(#seta)"/>
+  <line class="linha" x1="445" y1="194" x2="445" y2="212" marker-end="url(#seta)"/>
+  <line class="linha" x1="445" y1="278" x2="445" y2="296" marker-end="url(#seta)"/>
+  <line class="linha" x1="520" y1="354" x2="520" y2="372" marker-end="url(#seta)"/>
+  <line class="linha" x1="520" y1="430" x2="520" y2="448" marker-end="url(#seta)"/>
+  <line class="linha" x1="570" y1="246" x2="583" y2="246" marker-end="url(#seta)"/>
+
+  <!-- GitHub -->
+  <rect class="externo" x="790" y="40" width="190" height="120" rx="10"/>
+  <text class="titulo" x="885" y="68" text-anchor="middle">GitHub</text>
+  <text class="texto" x="885" y="92" text-anchor="middle">código-fonte + Dockerfile</text>
+  <text class="texto" x="885" y="114" text-anchor="middle">push na branch main</text>
+  <text class="texto" x="885" y="136" text-anchor="middle">→ deploy automático</text>
+  <line class="linha" x1="790" y1="100" x2="742" y2="100" marker-end="url(#seta)"/>
+
+  <!-- Supabase -->
+  <rect class="externo" x="790" y="370" width="190" height="130" rx="10"/>
+  <text class="titulo" x="885" y="398" text-anchor="middle">Supabase</text>
+  <text class="texto" x="885" y="422" text-anchor="middle">PostgreSQL gerenciado</text>
+  <text class="texto" x="885" y="446" text-anchor="middle">usuarios · categorias</text>
+  <text class="texto" x="885" y="468" text-anchor="middle">produtos (RLS ativo)</text>
+  <line class="linha" x1="720" y1="468" x2="788" y2="468" marker-end="url(#seta)"/>
+  <text class="rotulo" x="765" y="440" text-anchor="middle">SQL</text>
+  <text class="rotulo" x="765" y="455" text-anchor="middle">TLS</text>
+</svg>
