@@ -4,3 +4,6 @@
 *.iml
 *.log
 /.vscode/
+
+# Variáveis de ambiente com credenciais reais
+.env
