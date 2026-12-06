@@ -43,7 +43,7 @@
                             <strong><?= e($categoria['nome']) ?></strong>
                             <small><?= $categoria['descricao'] !== null ? e($categoria['descricao']) : 'Sem descrição' ?></small>
                         </td>
-                        <td><span class="badge"><?= $categoria['total_produtos'] ?> produto(s)</span></td>
+                        <td><a class="badge" href="/produtos?categoria=<?= $categoria['id'] ?>"><?= $categoria['total_produtos'] ?> produto(s)</a></td>
                         <td>
                             <div class="actions">
                                 <a class="text-link" href="/categorias/<?= $categoria['id'] ?>/editar"

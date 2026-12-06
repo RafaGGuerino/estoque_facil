@@ -62,3 +62,9 @@ function menu_ativo(string $prefixo): string
 
     return $ativo ? ' class="active" aria-current="page"' : '';
 }
+
+/** Formata um valor em reais: 1234.5 -> "R$ 1.234,50". */
+function moeda(float|int|string $valor): string
+{
+    return 'R$ ' . number_format((float) $valor, 2, ',', '.');
+}

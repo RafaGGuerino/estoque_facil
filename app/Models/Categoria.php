@@ -33,6 +33,25 @@ final class Categoria
         return array_map([self::class, 'formatar'], $stmt->fetchAll());
     }
 
+    /** Lista simples (id e nome) para o campo de seleção do formulário de produtos. */
+    public static function opcoes(int $usuarioId): array
+    {
+        $stmt = Database::conexao()->prepare(
+            'SELECT id, nome FROM categorias WHERE usuario_id = :usuario_id ORDER BY lower(nome)'
+        );
+        $stmt->execute(['usuario_id' => $usuarioId]);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function contar(int $usuarioId): int
+    {
+        $stmt = Database::conexao()->prepare('SELECT COUNT(*) FROM categorias WHERE usuario_id = :usuario_id');
+        $stmt->execute(['usuario_id' => $usuarioId]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     public static function buscar(int $id, int $usuarioId): ?array
     {
         $stmt = Database::conexao()->prepare(
