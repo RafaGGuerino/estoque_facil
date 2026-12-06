@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/app/bootstrap.php';
 
+use App\Core\CabecalhosSeguranca;
 use App\Core\Env;
 use App\Core\Erros;
 use App\Core\HttpException;
@@ -17,6 +18,7 @@ use App\Core\Router;
 use App\Core\Session;
 
 $request = new Request();
+CabecalhosSeguranca::enviar($request->ehHttps());
 Session::iniciar($request->ehHttps());
 
 $router = new Router();
