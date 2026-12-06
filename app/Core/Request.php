@@ -69,7 +69,7 @@ final class Request
             return (string) $valor;
         }
 
-        return is_string($valor) ? trim($valor) : '';
+        return is_string($valor) ? self::limpar($valor) : '';
     }
 
     /** Parâmetro da query string (?busca=...). */
@@ -77,7 +77,20 @@ final class Request
     {
         $valor = $_GET[$campo] ?? '';
 
-        return is_string($valor) ? trim($valor) : '';
+        return is_string($valor) ? self::limpar($valor) : '';
+    }
+
+    /**
+     * Remove espaços nas pontas e troca bytes que não são UTF-8 válido,
+     * que o PostgreSQL recusaria com erro.
+     */
+    private static function limpar(string $valor): string
+    {
+        if (!mb_check_encoding($valor, 'UTF-8')) {
+            $valor = mb_convert_encoding($valor, 'UTF-8', 'UTF-8');
+        }
+
+        return trim($valor);
     }
 
     public function ehApi(): bool
