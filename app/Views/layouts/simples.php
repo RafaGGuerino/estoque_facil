@@ -9,6 +9,7 @@
 </head>
 <body>
 <main class="container narrow">
+    <a class="brand standalone-brand" href="/"><span class="brand-icon" aria-hidden="true">EF</span> <?= e(nome_app()) ?></a>
     <?= $conteudo ?>
 </main>
 </body>
