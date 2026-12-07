@@ -50,7 +50,7 @@ verificar 404 "$(status "$JAR" "$BASE/pagina-inexistente")" "GET rota inexistent
 echo "Autenticação (telas)"
 verificar 302 "$(status "$JAR" "$BASE/")" "GET / sem login redireciona"
 verificar 200 "$(status "$JAR" "$BASE/cadastro")" "GET /cadastro"
-verificar 419 "$(status "$JAR" -d "nome=X" "$BASE/cadastro")" "POST /cadastro sem token CSRF"
+verificar 403 "$(status "$JAR" -d "nome=X" "$BASE/cadastro")" "POST /cadastro sem token CSRF"
 T="$(token /cadastro)"
 verificar 422 "$(status "$JAR" --data-urlencode "_csrf=$T" -d "nome=&email=x&senha=1&senha_confirmacao=2" "$BASE/cadastro")" "POST /cadastro inválido"
 verificar 302 "$(status "$JAR" --data-urlencode "_csrf=$T" -d "nome=Teste Smoke&email=$EMAIL&senha=$SENHA&senha_confirmacao=$SENHA" "$BASE/cadastro")" "POST /cadastro válido"

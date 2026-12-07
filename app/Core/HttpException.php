@@ -24,7 +24,6 @@ final class HttpException extends \RuntimeException
             405 => 'Método HTTP não permitido para esta rota.',
             409 => 'A operação conflita com outros dados.',
             415 => 'Envie os dados em JSON (Content-Type: application/json).',
-            419 => 'Sua sessão expirou. Recarregue a página e tente novamente.',
             422 => 'Dados inválidos.',
             default => 'Não foi possível concluir a solicitação.',
         };

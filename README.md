@@ -239,7 +239,7 @@ Os parâmetros `{id}` aceitam apenas números. Rotas inexistentes retornam **404
 ### 4.1 Telas (HTML)
 
 Formulários HTML só enviam GET e POST; para `PUT` e `DELETE` o formulário envia o campo oculto `_method`.
-Todo `POST`/`PUT`/`DELETE` exige o campo `_csrf` (sem ele: **419**).
+Todo `POST`/`PUT`/`DELETE` exige o campo `_csrf` (sem ele: **403**).
 
 | Método | Rota | Parâmetros | Autenticação | Resposta |
 | --- | --- | --- | --- | --- |
