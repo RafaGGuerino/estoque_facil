@@ -423,4 +423,64 @@ bash tests/smoke.sh https://estoquefacil-two.vercel.app
 
 ## 8. Evidências de funcionamento
 
-As capturas de tela da aplicação em produção estão em [`docs/evidencias`](docs/evidencias) e no PDF da documentação.
+As capturas abaixo foram feitas no domínio de produção (`https://estoquefacil-two.vercel.app`) em 06/12/2026, com uma conta de demonstração. Os arquivos estão em [`docs/evidencias`](docs/evidencias).
+
+### 8.1 Login
+
+Tela de login em `https://estoquefacil-two.vercel.app/login`.
+
+![8.1 Login](docs/evidencias/01-login.png)
+
+### 8.2 Cadastro de conta
+
+Formulário de criação de conta preenchido; a senha é validada no navegador (mínimo de 8 caracteres e confirmação igual) e no servidor, e é gravada com bcrypt.
+
+![8.2 Cadastro de conta](docs/evidencias/02-cadastro-conta.png)
+
+### 8.3 Painel
+
+Depois do login: resumo do estoque do usuário (produtos, categorias, unidades, valor total e aviso de produtos sem estoque).
+
+![8.3 Painel](docs/evidencias/03-painel.png)
+
+### 8.4 Listagem de categorias
+
+Categorias do usuário com a quantidade de produtos de cada uma.
+
+![8.4 Listagem de categorias](docs/evidencias/04-categorias.png)
+
+### 8.5 Cadastro de produto
+
+Formulário de novo produto, com a categoria escolhida entre as do usuário.
+
+![8.5 Cadastro de produto](docs/evidencias/05-produto-cadastro.png)
+
+### 8.6 Listagem de produtos
+
+Após salvar: mensagem de sucesso e listagem com busca por nome e filtro por categoria.
+
+![8.6 Listagem de produtos](docs/evidencias/06-produtos-listagem.png)
+
+### 8.7 Edição de produto
+
+Edição do produto 9 (preço de R$ 10,49 para R$ 10,99 e estoque de 30 para 28).
+
+![8.7 Edição de produto](docs/evidencias/07-produto-edicao.png)
+
+### 8.8 Exclusão de produto — antes
+
+Produto localizado pela busca; o botão **Excluir** pede confirmação antes de enviar o `DELETE`.
+
+![8.8 Exclusão de produto — antes](docs/evidencias/08-produto-exclusao.png)
+
+### 8.9 Exclusão de produto — depois
+
+Produto excluído: mensagem de sucesso e listagem sem o item.
+
+![8.9 Exclusão de produto — depois](docs/evidencias/09-produto-excluido.png)
+
+### 8.10 API REST
+
+`GET /api/produtos` com a sessão do usuário logado, retornando os produtos em JSON.
+
+![8.10 API REST](docs/evidencias/10-api.png)
