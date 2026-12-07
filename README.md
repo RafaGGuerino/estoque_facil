@@ -1,12 +1,12 @@
 # Estoque Fácil
 
 Sistema web de controle de estoque com cadastro de categorias e produtos, autenticação de usuários e API REST.
-Back-end em **PHP 8.3 no padrão MVC** (sem framework), banco **PostgreSQL no Supabase** e deploy em **Docker no Render**.
+Back-end em **PHP 8.3 no padrão MVC** (sem framework), banco **PostgreSQL no Supabase** e deploy em **container Docker na Vercel**.
 
 | | |
 | --- | --- |
 | **Disciplina** | Desenvolvimento Web — UNAERP |
-| **Aplicação (produção)** | https://estoque-facil.onrender.com |
+| **Aplicação (produção)** | https://estoque-facil.vercel.app |
 | **Repositório** | https://github.com/RafaGGuerino/estoque_facil |
 
 **Integrantes**
@@ -67,7 +67,7 @@ controle simples, sem instalar nada.
 | --- | --- |
 | RNF01 | Back-end em PHP 8.3 com padrão MVC e separação entre rotas, regras de negócio e acesso a dados. |
 | RNF02 | Banco relacional PostgreSQL hospedado em nuvem (Supabase), com tabelas e colunas em snake_case. |
-| RNF03 | Aplicação publicada com HTTPS (Render) e conectada ao banco remoto por conexão criptografada (TLS). |
+| RNF03 | Aplicação publicada com HTTPS (Vercel) e conectada ao banco remoto por conexão criptografada (TLS). |
 | RNF04 | Senhas armazenadas apenas como hash bcrypt (`password_hash`). |
 | RNF05 | Todas as consultas usam prepared statements (proteção contra SQL Injection). |
 | RNF06 | Toda saída HTML é escapada e há Content-Security-Policy (proteção contra XSS). |
@@ -82,11 +82,15 @@ controle simples, sem instalar nada.
 
 ![Diagrama de arquitetura](docs/diagramas/arquitetura.svg)
 
-O navegador (ou um cliente HTTP, no caso da API) envia a requisição por HTTPS ao Render, que executa um
+O navegador (ou um cliente HTTP, no caso da API) envia a requisição por HTTPS à Vercel, que executa um
 container Docker com Apache + PHP. Toda requisição entra por `public/index.php` (**front controller**), passa
 pelo **roteador** e pelos **middlewares** (login, CSRF, JSON) e chega ao **controller**. O controller chama o
 **service**, que aplica as regras de negócio e usa os **models** para ler e gravar no PostgreSQL do Supabase.
 Por fim, o controller devolve uma **view** (HTML) ou JSON.
+
+Na Vercel o container roda como função: podem existir várias instâncias ao mesmo tempo e elas são desligadas
+quando ficam ociosas. Por isso a **sessão de login não fica em arquivo**, como no padrão do PHP: a classe
+`Core\SessaoBanco` grava as sessões na tabela `sessoes` do PostgreSQL, e qualquer instância reconhece o usuário logado.
 
 ### Camadas do MVC
 
@@ -115,6 +119,7 @@ estoque_facil/
 │   │   ├── View.php           # renderização de templates com layout
 │   │   ├── Database.php       # conexão PDO única (DATABASE_URL)
 │   │   ├── Session.php        # sessão segura e mensagens flash
+│   │   ├── SessaoBanco.php    # grava as sessões na tabela sessoes
 │   │   ├── Csrf.php           # geração e verificação do token CSRF
 │   │   ├── Env.php            # leitura de variáveis de ambiente
 │   │   ├── Erros.php          # resposta de erro em HTML ou JSON
@@ -142,9 +147,8 @@ estoque_facil/
 │   └── documentacao.pdf       # esta documentação em PDF
 ├── docker/                    # configuração do Apache e do PHP
 ├── tests/smoke.sh             # teste de fumaça (local ou produção)
-├── Dockerfile                 # imagem usada no Render e localmente
+├── Dockerfile                 # imagem usada na Vercel e localmente
 ├── docker-compose.yml         # ambiente local: app + PostgreSQL
-├── render.yaml                # configuração do serviço no Render
 └── .env.example               # modelo das variáveis de ambiente
 ```
 
@@ -172,6 +176,7 @@ Script completo: [`docs/schema.sql`](docs/schema.sql).
 - `usuarios` 1:N `categorias` — cada categoria pertence a um usuário.
 - `categorias` 1:N `produtos` — cada produto pertence a uma categoria (exclusão da categoria bloqueada se houver produtos).
 - `usuarios` 1:N `produtos` — cada produto pertence a um usuário (usado para isolar os dados de cada conta).
+- `sessoes` é uma tabela técnica, sem relacionamento: guarda as sessões de login do PHP (ver seção 2).
 
 ### Dicionário de dados
 
@@ -210,10 +215,19 @@ Script completo: [`docs/schema.sql`](docs/schema.sql).
 | criado_em | TIMESTAMPTZ | NOT NULL, default `now()` | Data de criação. |
 | atualizado_em | TIMESTAMPTZ | NOT NULL, default `now()` | Data da última alteração. |
 
-**Índices**: `ix_produtos_usuario_id` e `ix_produtos_categoria_id` (chaves estrangeiras) e
-`uq_categorias_usuario_id_nome` (unicidade do nome da categoria).
+#### Tabela `sessoes`
 
-**Row Level Security**: o script ativa RLS nas três tabelas. Assim a API pública que o Supabase cria
+| Coluna | Tipo | Restrições | Descrição |
+| --- | --- | --- | --- |
+| id | VARCHAR(128) | PK | ID da sessão (valor do cookie `estoque_sessao`). |
+| dados | TEXT | NOT NULL | Conteúdo de `$_SESSION` serializado em base64. |
+| expira_em | TIMESTAMPTZ | NOT NULL | Validade; renovada a cada acesso. Sessões vencidas são apagadas. |
+| atualizado_em | TIMESTAMPTZ | NOT NULL, default `now()` | Último acesso. |
+
+**Índices**: `ix_produtos_usuario_id` e `ix_produtos_categoria_id` (chaves estrangeiras),
+`uq_categorias_usuario_id_nome` (unicidade do nome da categoria) e `ix_sessoes_expira_em` (limpeza de sessões vencidas).
+
+**Row Level Security**: o script ativa RLS em todas as tabelas. Assim a API pública que o Supabase cria
 automaticamente não expõe nenhum dado; a aplicação PHP conecta como dona das tabelas e mantém o acesso.
 
 ---
@@ -280,12 +294,12 @@ A API usa o mesmo cookie de sessão das telas: faça `POST /api/login` e reenvie
 # Login (guarda o cookie de sessão em cookies.txt)
 curl -c cookies.txt -H "Content-Type: application/json" \
      -d '{"email":"maria@exemplo.com","senha":"minhasenha123"}' \
-     https://estoque-facil.onrender.com/api/login
+     https://estoque-facil.vercel.app/api/login
 
 # Criar produto
 curl -b cookies.txt -H "Content-Type: application/json" \
      -d '{"nome":"Caderno","categoria_id":1,"preco":24.90,"quantidade":30}' \
-     https://estoque-facil.onrender.com/api/produtos
+     https://estoque-facil.vercel.app/api/produtos
 ```
 
 Resposta `201 Created`:
@@ -325,34 +339,35 @@ Resposta `422` (dados inválidos):
 | `DATABASE_URL` | `postgresql://postgres.abc:SENHA@aws-0-us-east-1.pooler.supabase.com:5432/postgres` | Conexão com o banco; `sslmode=require` é o padrão. |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSLMODE` | — | Alternativa à `DATABASE_URL` (usada no ambiente local). |
 
-As credenciais reais ficam apenas no painel do Render ou no arquivo `.env` local, que está no `.gitignore`.
+As credenciais reais ficam apenas nas configurações do projeto na Vercel ou no arquivo `.env` local, que está no `.gitignore`.
 O repositório traz somente o modelo [`.env.example`](.env.example).
 
 ### 5.2 Banco de dados no Supabase
 
-1. Crie uma conta em https://supabase.com e um projeto (**New project**). Escolha a região **East US (North Virginia)**, a mesma do Render, e anote a senha do banco.
-2. No projeto, abra **SQL Editor → New query**, cole o conteúdo de `docs/schema.sql` e clique em **Run**. As tabelas `usuarios`, `categorias` e `produtos` aparecem em **Table Editor**.
-3. Clique em **Connect** (topo da página) e copie a connection string do **Session pooler** (porta 5432). Use o *Session pooler* porque o Render não acessa o endereço direto do Supabase (somente IPv6).
+1. Crie uma conta em https://supabase.com e um projeto (**New project**). Escolha a região **East US (North Virginia)**, perto da região padrão das funções da Vercel (Washington, D.C.), e anote a senha do banco.
+2. No projeto, abra **SQL Editor → New query**, cole o conteúdo de `docs/schema.sql` e clique em **Run**. As tabelas `usuarios`, `categorias`, `produtos` e `sessoes` aparecem em **Table Editor**.
+3. Clique em **Connect** (topo da página) e copie a connection string do **Session pooler** (porta 5432). Use o *Session pooler* porque a Vercel não acessa o endereço direto do Supabase (somente IPv6).
 4. Troque `[YOUR-PASSWORD]` pela senha do banco. Se a senha tiver caracteres especiais (`@`, `#`, `/`...), codifique-os (ex.: `@` → `%40`).
 
-### 5.3 Aplicação no Render
+### 5.3 Aplicação na Vercel
 
 1. Garanta que o código está na branch `main` do GitHub.
-2. Crie uma conta em https://render.com entrando com o GitHub.
-3. Clique em **New → Blueprint**, selecione o repositório `estoque_facil` e confirme. O Render lê o `render.yaml` e cria o serviço web `estoque-facil` com o `Dockerfile`.
-4. Quando pedir, preencha `DATABASE_URL` com a connection string do passo 5.2 e clique em **Apply**.
-5. Aguarde o build. O Render só conclui o deploy quando `GET /health` responde 200, ou seja, quando o banco está acessível.
-6. A aplicação fica em `https://estoque-facil.onrender.com` (ou no endereço exibido no painel). Cada `push` na `main` gera um novo deploy.
+2. Crie uma conta em https://vercel.com entrando com o GitHub.
+3. Clique em **Add New → Project** e importe o repositório `estoque_facil`.
+4. A Vercel detecta o `Dockerfile` na raiz e escolhe o preset **Container**. Se aparecer outro preset, selecione **Container** em *Framework Preset*.
+5. Em **Environment Variables**, cadastre `DATABASE_URL` (connection string do passo 5.2), `APP_ENV=production` e `APP_DEBUG=false`.
+6. Clique em **Deploy** e aguarde o build da imagem.
+7. A aplicação fica em `https://estoque-facil.vercel.app` (ou no domínio exibido no painel). Cada `push` na `main` gera um novo deploy de produção; outras branches geram deploys de pré-visualização.
 
-> Alternativa sem Blueprint: **New → Web Service**, escolha o repositório, runtime **Docker**, plano **Free**, e cadastre as variáveis da seção 5.1 em **Environment**.
+> O Apache escuta a porta da variável `PORT` (padrão 80, o mesmo que a Vercel usa). Se mudar a porta, defina `PORT` nas variáveis do projeto.
 
-> Plano gratuito: o Render suspende o serviço após 15 minutos sem acesso (o primeiro acesso seguinte leva cerca de 1 minuto) e o Supabase pausa projetos sem uso por 7 dias. Acesse a aplicação antes da apresentação.
+> Plano gratuito: a Vercel desliga as instâncias ociosas (o primeiro acesso depois de um tempo parado é mais lento) e o Supabase pausa projetos sem uso por 7 dias. Acesse a aplicação antes da apresentação.
 
 ### 5.4 Verificação
 
 ```bash
-curl https://estoque-facil.onrender.com/health      # {"status":"ok","banco":"ok"}
-bash tests/smoke.sh https://estoque-facil.onrender.com
+curl https://estoque-facil.vercel.app/health      # {"status":"ok","banco":"ok"}
+bash tests/smoke.sh https://estoque-facil.vercel.app
 ```
 
 ### 5.5 Execução local
@@ -383,7 +398,7 @@ php -S localhost:8080 -t public
 | SQL Injection | Prepared statements (PDO, `ATTR_EMULATE_PREPARES = false`) em todas as consultas | `app/Models` |
 | XSS | `htmlspecialchars` em toda saída (`e()`) + Content-Security-Policy | `helpers.php`, `CabecalhosSeguranca` |
 | CSRF | Token por sessão em todo formulário; API só aceita JSON; cookie SameSite=Lax | `Csrf`, `VerificarCsrf`, `ExigirJson` |
-| Sequestro de sessão | Cookie HttpOnly + Secure, novo ID de sessão no login, logout por POST | `Session`, `AuthService` |
+| Sequestro e fixação de sessão | Cookie HttpOnly + Secure, modo estrito (ID desconhecido é descartado), novo ID no login, logout por POST | `Session`, `SessaoBanco`, `AuthService` |
 | Acesso a dados de outro usuário | Toda consulta filtra por `usuario_id`; recurso de outro usuário retorna 404 | `Models`, `Services` |
 | Rotas sem login | Middleware `Autenticado` (302 nas telas, 401 na API) | `config/routes.php` |
 | Exposição de detalhes de erro | Mensagem genérica em produção; detalhe só no log | `public/index.php` |
@@ -400,7 +415,7 @@ todos os endpoints da API. Funciona contra o ambiente local ou de produção:
 
 ```bash
 bash tests/smoke.sh http://localhost:8080
-bash tests/smoke.sh https://estoque-facil.onrender.com
+bash tests/smoke.sh https://estoque-facil.vercel.app
 ```
 
 ---

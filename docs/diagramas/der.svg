@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, Arial, sans-serif">
   <title>DER — Estoque Fácil</title>
-  <rect width="1000" height="400" fill="#ffffff"/>
+  <rect width="1000" height="560" fill="#ffffff"/>
   <style>
     .box{fill:#ffffff;stroke:#176447;stroke-width:1.5}
     .head{fill:#176447}
@@ -86,5 +86,20 @@
   <text class="card" x="180" y="272">1</text><text class="card" x="976" y="124">N</text>
 
   <!-- legenda -->
-  <text class="legend" x="30" y="376">PK chave primária · FK chave estrangeira · UQ único · UQ* único por usuário (usuario_id + lower(nome)) · todas as colunas são NOT NULL, exceto as marcadas com NULL</text>
+  <!-- sessoes (tabela técnica, sem relacionamento) -->
+  <rect class="box" x="30" y="370" width="280" height="138" rx="6"/>
+  <path class="head" d="M36 370 H304 A6 6 0 0 1 310 376 V404 H30 V376 A6 6 0 0 1 36 370 Z"/>
+  <text class="head-text" x="170" y="392" text-anchor="middle">sessoes</text>
+  <text class="key" x="42" y="421">PK</text><text class="row" x="74" y="421">id</text><text class="type" x="298" y="421" text-anchor="end">VARCHAR(128)</text>
+  <line class="sep" x1="30" y1="430" x2="310" y2="430"/>
+  <text class="row" x="74" y="447">dados</text><text class="type" x="298" y="447" text-anchor="end">TEXT</text>
+  <line class="sep" x1="30" y1="456" x2="310" y2="456"/>
+  <text class="row" x="74" y="473">expira_em</text><text class="type" x="298" y="473" text-anchor="end">TIMESTAMPTZ</text>
+  <line class="sep" x1="30" y1="482" x2="310" y2="482"/>
+  <text class="row" x="74" y="499">atualizado_em</text><text class="type" x="298" y="499" text-anchor="end">TIMESTAMPTZ</text>
+  <text class="legend" x="330" y="425">Tabela técnica, sem relacionamento: guarda as sessões</text>
+  <text class="legend" x="330" y="443">de login do PHP (cookie estoque_sessao), compartilhadas</text>
+  <text class="legend" x="330" y="461">entre as instâncias do container na Vercel.</text>
+
+  <text class="legend" x="30" y="540">PK chave primária · FK chave estrangeira · UQ único · UQ* único por usuário (usuario_id + lower(nome)) · todas as colunas são NOT NULL, exceto as marcadas com NULL</text>
 </svg>
