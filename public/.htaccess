@@ -1,0 +1,6 @@
+# Arquivos que existem (CSS, JS, imagens) são servidos direto;
+# o restante vai para o front controller index.php.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

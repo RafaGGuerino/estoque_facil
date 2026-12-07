@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, Arial, sans-serif">
+  <title>DER — Estoque Fácil</title>
+  <rect width="1000" height="560" fill="#ffffff"/>
+  <style>
+    .box{fill:#ffffff;stroke:#176447;stroke-width:1.5}
+    .head{fill:#176447}
+    .head-text{fill:#ffffff;font-size:15px;font-weight:700}
+    .row{font-size:13px;fill:#20352e}
+    .key{font-size:10.5px;font-weight:700;fill:#176447}
+    .fk{fill:#a35a00}
+    .type{font-size:12px;fill:#607368}
+    .sep{stroke:#e3ebe6;stroke-width:1}
+    .rel{fill:none;stroke:#20352e;stroke-width:1.4}
+    .card{font-size:12px;font-weight:700;fill:#20352e}
+    .legend{font-size:12px;fill:#607368}
+  </style>
+
+  <!-- usuarios -->
+  <rect class="box" x="30" y="60" width="280" height="190" rx="6"/>
+  <path class="head" d="M36 60 H304 A6 6 0 0 1 310 66 V94 H30 V66 A6 6 0 0 1 36 60 Z"/>
+  <text class="head-text" x="170" y="82" text-anchor="middle">usuarios</text>
+  <text class="key" x="42" y="111">PK</text><text class="row" x="74" y="111">id</text><text class="type" x="298" y="111" text-anchor="end">BIGINT</text>
+  <line class="sep" x1="30" y1="120" x2="310" y2="120"/>
+  <text class="row" x="74" y="137">nome</text><text class="type" x="298" y="137" text-anchor="end">VARCHAR(100)</text>
+  <line class="sep" x1="30" y1="146" x2="310" y2="146"/>
+  <text class="key" x="42" y="163">UQ</text><text class="row" x="74" y="163">email</text><text class="type" x="298" y="163" text-anchor="end">VARCHAR(150)</text>
+  <line class="sep" x1="30" y1="172" x2="310" y2="172"/>
+  <text class="row" x="74" y="189">senha_hash</text><text class="type" x="298" y="189" text-anchor="end">VARCHAR(255)</text>
+  <line class="sep" x1="30" y1="198" x2="310" y2="198"/>
+  <text class="row" x="74" y="215">criado_em</text><text class="type" x="298" y="215" text-anchor="end">TIMESTAMPTZ</text>
+  <line class="sep" x1="30" y1="224" x2="310" y2="224"/>
+  <text class="row" x="74" y="241">atualizado_em</text><text class="type" x="298" y="241" text-anchor="end">TIMESTAMPTZ</text>
+
+  <!-- categorias -->
+  <rect class="box" x="360" y="60" width="280" height="190" rx="6"/>
+  <path class="head" d="M366 60 H634 A6 6 0 0 1 640 66 V94 H360 V66 A6 6 0 0 1 366 60 Z"/>
+  <text class="head-text" x="500" y="82" text-anchor="middle">categorias</text>
+  <text class="key" x="372" y="111">PK</text><text class="row" x="404" y="111">id</text><text class="type" x="628" y="111" text-anchor="end">BIGINT</text>
+  <line class="sep" x1="360" y1="120" x2="640" y2="120"/>
+  <text class="key fk" x="372" y="137">FK</text><text class="row" x="404" y="137">usuario_id</text><text class="type" x="628" y="137" text-anchor="end">BIGINT</text>
+  <line class="sep" x1="360" y1="146" x2="640" y2="146"/>
+  <text class="key" x="372" y="163">UQ*</text><text class="row" x="404" y="163">nome</text><text class="type" x="628" y="163" text-anchor="end">VARCHAR(60)</text>
+  <line class="sep" x1="360" y1="172" x2="640" y2="172"/>
+  <text class="row" x="404" y="189">descricao</text><text class="type" x="628" y="189" text-anchor="end">VARCHAR(255) NULL</text>
+  <line class="sep" x1="360" y1="198" x2="640" y2="198"/>
+  <text class="row" x="404" y="215">criado_em</text><text class="type" x="628" y="215" text-anchor="end">TIMESTAMPTZ</text>
+  <line class="sep" x1="360" y1="224" x2="640" y2="224"/>
+  <text class="row" x="404" y="241">atualizado_em</text><text class="type" x="628" y="241" text-anchor="end">TIMESTAMPTZ</text>
+
+  <!-- produtos -->
+  <rect class="box" x="690" y="60" width="280" height="242" rx="6"/>
+  <path class="head" d="M696 60 H964 A6 6 0 0 1 970 66 V94 H690 V66 A6 6 0 0 1 696 60 Z"/>
+  <text class="head-text" x="830" y="82" text-anchor="middle">produtos</text>
+  <text class="key" x="702" y="111">PK</text><text class="row" x="734" y="111">id</text><text class="type" x="958" y="111" text-anchor="end">BIGINT</text>
+  <line class="sep" x1="690" y1="120" x2="970" y2="120"/>
+  <text class="key fk" x="702" y="137">FK</text><text class="row" x="734" y="137">usuario_id</text><text class="type" x="958" y="137" text-anchor="end">BIGINT</text>
+  <line class="sep" x1="690" y1="146" x2="970" y2="146"/>
+  <text class="key fk" x="702" y="163">FK</text><text class="row" x="734" y="163">categoria_id</text><text class="type" x="958" y="163" text-anchor="end">BIGINT</text>
+  <line class="sep" x1="690" y1="172" x2="970" y2="172"/>
+  <text class="row" x="734" y="189">nome</text><text class="type" x="958" y="189" text-anchor="end">VARCHAR(100)</text>
+  <line class="sep" x1="690" y1="198" x2="970" y2="198"/>
+  <text class="row" x="734" y="215">preco</text><text class="type" x="958" y="215" text-anchor="end">NUMERIC(10,2) &gt; 0</text>
+  <line class="sep" x1="690" y1="224" x2="970" y2="224"/>
+  <text class="row" x="734" y="241">quantidade</text><text class="type" x="958" y="241" text-anchor="end">INTEGER 0..999999</text>
+  <line class="sep" x1="690" y1="250" x2="970" y2="250"/>
+  <text class="row" x="734" y="267">criado_em</text><text class="type" x="958" y="267" text-anchor="end">TIMESTAMPTZ</text>
+  <line class="sep" x1="690" y1="276" x2="970" y2="276"/>
+  <text class="row" x="734" y="293">atualizado_em</text><text class="type" x="958" y="293" text-anchor="end">TIMESTAMPTZ</text>
+
+  <!-- usuarios 1 : N categorias -->
+  <path class="rel" d="M310 107 H335 V133 H360"/>
+  <line class="rel" x1="318" y1="100" x2="318" y2="114"/><line class="rel" x1="323" y1="100" x2="323" y2="114"/>
+  <path class="rel" d="M347 133 L360 125 M347 133 L360 141"/>
+  <text class="card" x="314" y="96">1</text><text class="card" x="346" y="124">N</text>
+
+  <!-- categorias 1 : N produtos -->
+  <path class="rel" d="M640 107 H665 V159 H690"/>
+  <line class="rel" x1="648" y1="100" x2="648" y2="114"/><line class="rel" x1="653" y1="100" x2="653" y2="114"/>
+  <path class="rel" d="M677 159 L690 151 M677 159 L690 167"/>
+  <text class="card" x="644" y="96">1</text><text class="card" x="676" y="150">N</text>
+
+  <!-- usuarios 1 : N produtos -->
+  <path class="rel" d="M170 250 V340 H990 V133 H970"/>
+  <line class="rel" x1="163" y1="258" x2="177" y2="258"/><line class="rel" x1="163" y1="263" x2="177" y2="263"/>
+  <path class="rel" d="M983 133 L970 125 M983 133 L970 141"/>
+  <text class="card" x="180" y="272">1</text><text class="card" x="976" y="124">N</text>
+
+  <!-- legenda -->
+  <!-- sessoes (tabela técnica, sem relacionamento) -->
+  <rect class="box" x="30" y="370" width="280" height="138" rx="6"/>
+  <path class="head" d="M36 370 H304 A6 6 0 0 1 310 376 V404 H30 V376 A6 6 0 0 1 36 370 Z"/>
+  <text class="head-text" x="170" y="392" text-anchor="middle">sessoes</text>
+  <text class="key" x="42" y="421">PK</text><text class="row" x="74" y="421">id</text><text class="type" x="298" y="421" text-anchor="end">VARCHAR(128)</text>
+  <line class="sep" x1="30" y1="430" x2="310" y2="430"/>
+  <text class="row" x="74" y="447">dados</text><text class="type" x="298" y="447" text-anchor="end">TEXT</text>
+  <line class="sep" x1="30" y1="456" x2="310" y2="456"/>
+  <text class="row" x="74" y="473">expira_em</text><text class="type" x="298" y="473" text-anchor="end">TIMESTAMPTZ</text>
+  <line class="sep" x1="30" y1="482" x2="310" y2="482"/>
+  <text class="row" x="74" y="499">atualizado_em</text><text class="type" x="298" y="499" text-anchor="end">TIMESTAMPTZ</text>
+  <text class="legend" x="330" y="425">Tabela técnica, sem relacionamento: guarda as sessões</text>
+  <text class="legend" x="330" y="443">de login do PHP (cookie estoque_sessao), compartilhadas</text>
+  <text class="legend" x="330" y="461">entre as instâncias do container na Vercel.</text>
+
+  <text class="legend" x="30" y="540">PK chave primária · FK chave estrangeira · UQ único · UQ* único por usuário (usuario_id + lower(nome)) · todas as colunas são NOT NULL, exceto as marcadas com NULL</text>
+</svg>
