@@ -106,7 +106,7 @@ final class Request
         return str_contains(strtolower($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json');
     }
 
-    /** O Render encerra o HTTPS no proxy e avisa pelo cabeçalho X-Forwarded-Proto. */
+    /** A Vercel encerra o HTTPS no proxy e avisa pelo cabeçalho X-Forwarded-Proto. */
     public function ehHttps(): bool
     {
         if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {

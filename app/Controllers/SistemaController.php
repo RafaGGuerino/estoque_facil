@@ -9,7 +9,7 @@ use App\Core\Database;
 
 final class SistemaController extends Controller
 {
-    /** GET /health — usado pelo Render para saber se o serviço está no ar. */
+    /** GET /health — confirma que o serviço e o banco estão no ar (monitoramento e testes). */
     public function health(): void
     {
         try {

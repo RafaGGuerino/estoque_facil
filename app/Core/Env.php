@@ -7,7 +7,7 @@ namespace App\Core;
 /**
  * Lê variáveis de ambiente.
  *
- * Em produção (Render) as variáveis são definidas no painel do serviço.
+ * Em produção (Vercel) as variáveis são definidas nas configurações do projeto.
  * Localmente podem vir do arquivo .env, que nunca é versionado.
  */
 final class Env
