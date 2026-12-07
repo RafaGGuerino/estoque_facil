@@ -19,12 +19,17 @@ use App\Core\Session;
 
 $request = new Request();
 CabecalhosSeguranca::enviar($request->ehHttps());
-Session::iniciar($request->ehHttps());
 
 $router = new Router();
 require BASE_PATH . '/config/routes.php';
 
 try {
+    // A sessão fica no banco; por isso inicia dentro do try (se o banco cair,
+    // o usuário vê a página de erro). O /health não precisa de sessão.
+    if ($request->caminho() !== '/health') {
+        Session::iniciar($request->ehHttps());
+    }
+
     $router->despachar($request);
 } catch (HttpException $erro) {
     Erros::responder($request, $erro->status, $erro->getMessage());

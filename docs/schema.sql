@@ -68,6 +68,20 @@ CREATE INDEX IF NOT EXISTS ix_produtos_usuario_id   ON produtos (usuario_id);
 CREATE INDEX IF NOT EXISTS ix_produtos_categoria_id ON produtos (categoria_id);
 
 -- ---------------------------------------------------------------------
+-- sessoes: sessões de login do PHP. Ficam no banco porque, na Vercel,
+-- cada requisição pode ser atendida por uma instância diferente do
+-- container, e arquivos locais não são compartilhados entre elas.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS sessoes (
+    id            VARCHAR(128) PRIMARY KEY,   -- ID da sessão (valor do cookie)
+    dados         TEXT         NOT NULL,      -- conteúdo de $_SESSION em base64
+    expira_em     TIMESTAMPTZ  NOT NULL,
+    atualizado_em TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS ix_sessoes_expira_em ON sessoes (expira_em);
+
+-- ---------------------------------------------------------------------
 -- Row Level Security
 -- O Supabase publica as tabelas do schema "public" na sua API REST.
 -- Ativar RLS sem criar políticas bloqueia esse acesso externo; a aplicação
@@ -76,5 +90,6 @@ CREATE INDEX IF NOT EXISTS ix_produtos_categoria_id ON produtos (categoria_id);
 ALTER TABLE usuarios   ENABLE ROW LEVEL SECURITY;
 ALTER TABLE categorias ENABLE ROW LEVEL SECURITY;
 ALTER TABLE produtos   ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sessoes    ENABLE ROW LEVEL SECURITY;
 
 COMMIT;

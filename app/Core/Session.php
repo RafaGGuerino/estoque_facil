@@ -15,6 +15,13 @@ final class Session
             return;
         }
 
+        // Modo estrito: IDs de sessão desconhecidos são trocados por um novo
+        // (impede fixação de sessão), independentemente do php.ini do servidor.
+        ini_set('session.use_strict_mode', '1');
+        ini_set('session.use_only_cookies', '1');
+
+        // Sessões no PostgreSQL em vez de arquivos (ver SessaoBanco).
+        session_set_save_handler(new SessaoBanco(), true);
         session_name('estoque_sessao');
         session_set_cookie_params([
             'lifetime' => 0,
