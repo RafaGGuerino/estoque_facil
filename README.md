@@ -6,7 +6,7 @@ Back-end em **PHP 8.3 no padrão MVC** (sem framework), banco **PostgreSQL no Su
 | | |
 | --- | --- |
 | **Disciplina** | Desenvolvimento Web — UNAERP |
-| **Aplicação (produção)** | https://estoque-facil.vercel.app |
+| **Aplicação (produção)** | https://estoquefacil-two.vercel.app |
 | **Repositório** | https://github.com/RafaGGuerino/estoque_facil |
 
 **Integrantes**
@@ -294,12 +294,12 @@ A API usa o mesmo cookie de sessão das telas: faça `POST /api/login` e reenvie
 # Login (guarda o cookie de sessão em cookies.txt)
 curl -c cookies.txt -H "Content-Type: application/json" \
      -d '{"email":"maria@exemplo.com","senha":"minhasenha123"}' \
-     https://estoque-facil.vercel.app/api/login
+     https://estoquefacil-two.vercel.app/api/login
 
 # Criar produto
 curl -b cookies.txt -H "Content-Type: application/json" \
      -d '{"nome":"Caderno","categoria_id":1,"preco":24.90,"quantidade":30}' \
-     https://estoque-facil.vercel.app/api/produtos
+     https://estoquefacil-two.vercel.app/api/produtos
 ```
 
 Resposta `201 Created`:
@@ -353,11 +353,12 @@ O repositório traz somente o modelo [`.env.example`](.env.example).
 
 1. Garanta que o código está na branch `main` do GitHub.
 2. Crie uma conta em https://vercel.com entrando com o GitHub.
-3. Clique em **Add New → Project** e importe o repositório `estoque_facil`.
-4. A Vercel detecta o `Dockerfile` na raiz e escolhe o preset **Container**. Se aparecer outro preset, selecione **Container** em *Framework Preset*.
-5. Em **Environment Variables**, cadastre `DATABASE_URL` (connection string do passo 5.2), `APP_ENV=production` e `APP_DEBUG=false`.
-6. Clique em **Deploy** e aguarde o build da imagem.
-7. A aplicação fica em `https://estoque-facil.vercel.app` (ou no domínio exibido no painel). Cada `push` na `main` gera um novo deploy de produção; outras branches geram deploys de pré-visualização.
+3. Clique em **Add New → Project** e importe o repositório `estoque_facil`. Se o repositório for de outra conta do GitHub, a Vercel oferece clonar uma cópia para a sua conta e fazer o deploy a partir dela.
+4. Dê ao projeto um nome **só com letras minúsculas, números e hífen** (ex.: `estoquefacil`). Com `_` no nome, o build termina mas o envio da imagem falha com `NAME_INVALID`, porque o registro de containers da Vercel não aceita esse caractere.
+5. A Vercel detecta o `Dockerfile` na raiz e escolhe o preset **Container**. Se aparecer outro preset, selecione **Container** em *Framework Preset*.
+6. Em **Environment Variables**, cadastre `DATABASE_URL` (connection string do passo 5.2) como **Secret**, e `APP_ENV=production` e `APP_DEBUG=false` como **Config**. Se o deploy já tiver sido feito sem elas, cadastre e use **Deployments → ⋯ → Redeploy**.
+7. Clique em **Deploy** e aguarde o build da imagem.
+8. A aplicação fica no domínio exibido no painel; a deste projeto é `https://estoquefacil-two.vercel.app`. Cada `push` na `main` gera um novo deploy de produção; outras branches geram deploys de pré-visualização.
 
 > O Apache escuta a porta da variável `PORT` (padrão 80, o mesmo que a Vercel usa). Se mudar a porta, defina `PORT` nas variáveis do projeto.
 
@@ -366,8 +367,8 @@ O repositório traz somente o modelo [`.env.example`](.env.example).
 ### 5.4 Verificação
 
 ```bash
-curl https://estoque-facil.vercel.app/health      # {"status":"ok","banco":"ok"}
-bash tests/smoke.sh https://estoque-facil.vercel.app
+curl https://estoquefacil-two.vercel.app/health      # {"status":"ok","banco":"ok"}
+bash tests/smoke.sh https://estoquefacil-two.vercel.app
 ```
 
 ### 5.5 Execução local
@@ -415,7 +416,7 @@ todos os endpoints da API. Funciona contra o ambiente local ou de produção:
 
 ```bash
 bash tests/smoke.sh http://localhost:8080
-bash tests/smoke.sh https://estoque-facil.vercel.app
+bash tests/smoke.sh https://estoquefacil-two.vercel.app
 ```
 
 ---

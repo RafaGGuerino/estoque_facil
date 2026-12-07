@@ -4,7 +4,7 @@
 #
 # Uso:   bash tests/smoke.sh [URL_BASE]
 # Ex.:   bash tests/smoke.sh http://localhost:8080
-#        bash tests/smoke.sh https://estoque-facil.onrender.com
+#        bash tests/smoke.sh https://estoquefacil-two.vercel.app
 #
 # Cria um usuário de teste com e-mail único; categorias e produtos
 # criados são excluídos ao final.
